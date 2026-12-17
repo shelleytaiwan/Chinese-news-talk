@@ -13,7 +13,7 @@ const counted=new Set();
 function track(){if(cur===null)return;const title=D.t.N[cur].t;if(counted.has(title))return;counted.add(title);
 fetch('https://counterapi.com/api/shelleytaiwan.github.io/view/'+encodeURIComponent(title)).catch(()=>{})}
 function draw(){stop();track();const {N,U}=D[sc];document.documentElement.lang=sc=='t'?'zh-Hant':'zh-Hans';
-$('h1').textContent=U.title;$('footer').textContent=sc=='t'?'Shelleytaiwan 製作 · 2027· 請勿商用':'Shelleytaiwan 制作 · 2027· 请勿商用';
+$('h1').textContent=U.title;$('footer').innerHTML=(sc=='t'?'Shelleytaiwan 製作':'Shelleytaiwan 制作')+' · 2027· '+(sc=='t'?'請勿商用':'请勿商用')+' · <a href="https://linktr.ee/shelleytaiwan" target="_blank" rel="noopener">shelleytaiwan</a>';
 $('#opt').innerHTML=btn('繁體',"sc='t';draw()",sc=='t')+btn('简体',"sc='s';draw()",sc=='s')+btn(U.low,'lv=0;draw()',!lv)+btn(U.high,'lv=1;draw()',lv);
 if(cur===null){$('#m').innerHTML=N.map((n,i)=>`<button class="item" onclick="cur=${i};pg=0;draw();scrollTo(0,0)"><small>${n.tag}</small>${n.t}</button>`).join('')+`<div class="bar">${btn(U.gen,'cp(D[sc].U.prompt,this)')}</div>`;return}
 const n=N[cur];
